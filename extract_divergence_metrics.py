@@ -1,5 +1,6 @@
 """RQ2 pilot: compare original Java files at the two verified parent commits.
-Same-path comparisons only. Missing paths are not assumed to be deleted files.
+Same-path first; a conservative OpenJDK 8 layout mapping is tried on 404.
+No mapping uses the completed backport diff.
 """
 import argparse
 import base64
@@ -46,6 +47,16 @@ def fetch_file(repo, ref, path):
         return 'DECODE_ERROR', None
 
 
+def layout_candidate(original_repo, target_repo, path):
+    # JDK 8 predates the modular java.base source layout. Preserve package path.
+    prefix = 'src/java.base/share/classes/'
+    if (original_repo == 'openjdk/jdk' and
+            target_repo in ('openjdk/jdk8u-dev', 'openjdk/jdk8u') and
+            path.startswith(prefix)):
+        return 'jdk/src/share/classes/' + path[len(prefix):]
+    return None
+
+
 def normalize(text):
     # Ignore blank lines and leading/trailing whitespace only.
     return [line.strip() for line in text.splitlines() if line.strip()]
@@ -61,6 +72,8 @@ def summarize(files):
     eligible = [f for f in files if f['comparison_status'] != 'NO_ORIGINAL_BASELINE']
     comparable = [f for f in eligible if f['comparison_status'] == 'OK']
     missing = [f for f in eligible if f['comparison_status'] == 'TARGET_PATH_404']
+    exact_missing = [f for f in eligible if f.get('same_path_status') == 'PATH_404']
+    mapped = [f for f in comparable if f.get('path_mapping') == 'JDK8_JAVA_BASE_LAYOUT']
     errors = len(eligible) - len(comparable) - len(missing)
     complete = bool(eligible) and errors == 0
     return {
@@ -69,9 +82,12 @@ def summarize(files):
         'eligible_java_files': len(eligible),
         'new_java_files_excluded': len(files) - len(eligible),
         'comparable_java_files': len(comparable),
-        'target_path_404_count': len(missing),
+        'target_path_404_count': len(exact_missing),
+        'mapped_java_files': len(mapped),
+        'unresolved_target_paths': len(missing),
+        'unresolved_target_fraction': len(missing) / len(eligible) if complete else None,
         'file_comparison_errors': errors,
-        'target_path_404_fraction': len(missing) / len(eligible) if complete else None,
+        'target_path_404_fraction': len(exact_missing) / len(eligible) if complete else None,
         'mean_line_divergence': (sum(f['line_divergence'] for f in comparable) / len(comparable)
                                  if complete and comparable else None),
         'max_line_divergence': (max(f['line_divergence'] for f in comparable)
@@ -126,7 +142,8 @@ def run(input_path, files_path, output_path):
                     detail.update(filename=f['filename'], original_path=old_path,
                                   original_change_status=f['status'],
                                   source_status='NOT_CHECKED', target_status='NOT_CHECKED',
-                                  line_divergence=None, error='')
+                                  line_divergence=None, error='', same_path_status='NOT_CHECKED',
+                                  target_path_used=old_path, path_mapping='NONE')
                     if f['status'] in ('added', 'copied') or not old_path.endswith('.java'):
                         detail['comparison_status'] = 'NO_ORIGINAL_BASELINE'
                     else:
@@ -137,6 +154,13 @@ def run(input_path, files_path, output_path):
                                 detail['comparison_status'] = 'SOURCE_ERROR'
                             else:
                                 target_status, target = cached(row['backport_repo'], row['backport_parent_sha'], old_path)
+                                detail['same_path_status'] = target_status
+                                if target_status == 'PATH_404':
+                                    candidate = layout_candidate(row['original_repo'], row['backport_repo'], old_path)
+                                    if candidate:
+                                        detail['target_path_used'] = candidate
+                                        detail['path_mapping'] = 'JDK8_JAVA_BASE_LAYOUT'
+                                        target_status, target = cached(row['backport_repo'], row['backport_parent_sha'], candidate)
                                 detail['target_status'] = target_status
                                 if target_status == 'PATH_404':
                                     detail['comparison_status'] = 'TARGET_PATH_404'
@@ -160,12 +184,14 @@ def run(input_path, files_path, output_path):
                 if stopped:
                     result['rq2_status'] = 'RATE_LIMIT'
                     result['rq2_error'] = 'Partial file list; do not use aggregate metrics'
-                    for k in ('mean_line_divergence', 'max_line_divergence', 'target_path_404_fraction', 'comparison_coverage'):
+                    for k in ('mean_line_divergence', 'max_line_divergence', 'target_path_404_fraction', 'unresolved_target_fraction', 'comparison_coverage'):
                         result[k] = None
         rows.append(result)
         print(f"[{i}/{len(df)}] {row['Project']}: {result['rq2_status']} | "
               f"compared={result.get('comparable_java_files', '-')}, "
-              f"missing paths={result.get('target_path_404_count', '-')}, "
+              f"same-path misses={result.get('target_path_404_count', '-')}, "
+              f"mapped={result.get('mapped_java_files', '-')}, "
+              f"unresolved={result.get('unresolved_target_paths', '-')}, "
               f"mean divergence={result.get('mean_line_divergence', '-')}")
 
     out = pd.DataFrame(rows)
@@ -175,7 +201,8 @@ def run(input_path, files_path, output_path):
     print('\n--- RQ2 PILOT SUMMARY ---')
     print(out['rq2_status'].value_counts().to_string())
     cols = ['Project', 'Type', 'rq2_status', 'eligible_java_files', 'comparable_java_files',
-            'target_path_404_count', 'file_comparison_errors', 'mean_line_divergence', 'target_path_404_fraction']
+            'target_path_404_count', 'mapped_java_files', 'unresolved_target_paths',
+            'file_comparison_errors', 'mean_line_divergence', 'target_path_404_fraction', 'unresolved_target_fraction']
     print(out.reindex(columns=cols).to_string(index=False))
     print(f'Saved: {output_path}\nSaved: {detail_path}')
 
@@ -184,6 +211,6 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--input', type=Path, default=ROOT / 'results' / 'rq1_patch_metrics_pilot.csv')
     p.add_argument('--files', type=Path, default=ROOT / 'results' / 'rq1_patch_metrics_pilot_files.csv')
-    p.add_argument('--output', type=Path, default=ROOT / 'results' / 'rq2_divergence_metrics_pilot.csv')
+    p.add_argument('--output', type=Path, default=ROOT / 'results' / 'rq2_divergence_metrics_pilot_v2.csv')
     a = p.parse_args()
     run(a.input, a.files, a.output)
