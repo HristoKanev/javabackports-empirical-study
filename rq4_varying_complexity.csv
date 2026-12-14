@@ -1,0 +1,13 @@
+Project Family,Original Commit,backport_count,target_count,type_count,target_versions,adaptation_types
+OpenJDK,33412c102ce799ff2de3512df77e6e07d76acd36,2,2,2,"jdk11u-dev, jdk8u-dev","TYPE-II, TYPE-V"
+OpenJDK,4098acc200e608369ac1631dcc8513ea797bd59e,2,2,2,"jdk17u-dev, jdk21u","TYPE-II, TYPE-V"
+OpenJDK,55f5542ca2104df91e14693534cc7b3c36e81953,2,2,2,"jdk11u-dev, jdk8u-dev","TYPE-III, TYPE-IV"
+OpenJDK,56e8e60792b23bc101f46b497dcc9d3c76855384,2,2,2,"jdk17u-dev, jdk21u","TYPE-II, TYPE-IV"
+OpenJDK,7404ddf24a162cff445cd0a26aec446461988bc8,2,2,2,"jdk17u-dev, jdk21u","TYPE-II, TYPE-V"
+OpenJDK,7765942aeee25cbeb5fd932a93b3d8f9d4ca3655,2,2,2,"jdk11u-dev, jdk8u-dev","TYPE-II, TYPE-IV"
+OpenJDK,8fce5275fc94ebc404a6a37f5ea0407140de63c1,3,3,2,"jdk11u-dev, jdk17u-dev, jdk8u-dev","TYPE-III, TYPE-V"
+OpenJDK,99e4d77aac72cdddb4973805d28c225f17ea965f,2,2,2,"jdk17u-dev, jdk21u","TYPE-II, TYPE-V"
+OpenJDK,9b1f1e5294e130ec444b08af1f73d08e86fd91ee,2,2,2,"jdk17u-dev, jdk21u","TYPE-I, TYPE-II"
+OpenJDK,a7427678e160bf54c57d5bec80650b053dfc9e9a,2,2,2,"jdk17u-dev, jdk21u","TYPE-I, TYPE-II"
+OpenJDK,a81e1bf1e1a6f00280b9be987c03fe20915fd52c,2,2,2,"jdk17u-dev, jdk21u","TYPE-II, TYPE-V"
+OpenJDK,e32a0c90feb231d791e6c17e6360f629189cab8b,2,2,2,"jdk17u-dev, jdk21u","TYPE-II, TYPE-V"
