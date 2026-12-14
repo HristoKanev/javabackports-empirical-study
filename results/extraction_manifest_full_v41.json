@@ -1,0 +1,10 @@
+{
+  "enriched_dataset_full_v4.csv": "07e46b25f899cf6d816b25658be0d857ee9bbf1adca9e6eb3612a310f5150d5e",
+  "rq2_divergence_metrics_full_v4_files.csv": "17c6e9ab4c3eb2e89c2e93ea46dbdf278cf95f8b7e67451e0d99864ba8e0d5b0",
+  "extraction_manifest_full_v4.json": "b9dc7949d4ef6b4db6284c0c25bbea8137265df36d2fb27e04a285fff4a803bb",
+  "refinement_sha256": "e014d65356e8272f851f1b96762a798d3c405bd62fec21f489ef1548d92f6441",
+  "alignment_limit": 1000000000,
+  "min_similarity": 0.5,
+  "min_suffix": 3,
+  "max_candidates": 8
+}
