@@ -1,0 +1,17 @@
+{
+  "dataset_sha256": "6da55af28736c39d4f126e9b636e0b8a1ac23bd2ff980276499ea268b5a57b6f",
+  "mode": "full_v4",
+  "observations": 474,
+  "scripts": {
+    "commit_verification.py": "ca567067bac4abc4d783fbb25e770479eccc1595f60eeb34e6fee35c30bd7019",
+    "extract_patch_metrics.py": "a25d0cff7209facd7179651a3a14c9eb2b3fc617a96d39e808ac7e0577db1363",
+    "extract_divergence_metrics.py": "ad88e3a1ae6467a722c40c4a87b77aadbe8a527391408f41d2411b2274a283f1"
+  },
+  "orchestrator_sha256": "46a435b50ebfebcba6ed0722f78dcf5dccc77eeb45842e8ac54fa074d0e06c78",
+  "python": "3.12.10",
+  "dependencies": {
+    "pandas": "3.1.1",
+    "requests": "2.34.2",
+    "rapidfuzz": "3.14.6"
+  }
+}

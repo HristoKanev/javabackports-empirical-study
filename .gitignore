@@ -17,3 +17,11 @@ gradle-cache/
 .DS_Store
 *.swp
 *.swo
+# Local extraction cache
+.api_cache/
+__pycache__/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+.env.*
