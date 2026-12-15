@@ -1,0 +1,7 @@
+endpoint,metric,groups,positive,negative,ties,median_difference,mean_difference,sign_test_p
+primary,mean_line_divergence,8,7,1,0,0.01952822747909351,0.07552670841079998,0.0703125
+primary,mean_context_divergence,8,6,2,0,0.02696152212879111,0.10480650285995619,0.2890625
+primary,target_path_404_fraction,8,4,0,4,0.041666666666666664,0.3020833333333333,0.125
+type_v,mean_line_divergence,6,6,0,0,0.07845411797231955,0.10019549181006325,0.03125
+type_v,mean_context_divergence,6,6,0,0,0.16078330092367527,0.15569586148751938,0.03125
+type_v,target_path_404_fraction,6,3,0,3,0.041666666666666664,0.23611111111111108,0.25

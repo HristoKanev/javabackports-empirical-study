@@ -1,0 +1,530 @@
+{
+  "performance_bootstrap_algorithm": "batched weighted binary AUC and log loss",
+  "checkpoint_signature": "84a6b6ae65541c68fced4a4958d9b2d05c2ddcbd6f55af3c99a0c5ad8ee52b22",
+  "script_sha256": "3110845a05bdc53b8bc81f5adcedbc4540d727c71bb9b773330258e34b00e623",
+  "v5_script_sha256": "8dead4907f2bdc23d356da71bc85a9be7c565b420bcab9c36823d3b56aa45242",
+  "v41_sha256": "8849d473eafa7615df6e327404f1dd062132409129794df56f4b8d02828f8362",
+  "v4_sha256": "07e46b25f899cf6d816b25658be0d857ee9bbf1adca9e6eb3612a310f5150d5e",
+  "v5_manifest_sha256": "701fb95ef9ba73c71f9f97fbe33f22187a7ebdddbdfc5d41fbf5956439872fb8",
+  "v5_predictions_sha256": "823be284429b7d1cf1645bd190bf1a6eb0831374da400bc486b77b1b07577c6d",
+  "v5_scores_sha256": "b18b71518799987f23ecdc6df2a455101ff9909d9dcb3fe4de030c4c8bb38f5f",
+  "python": "3.12.10",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.10.0",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "version_differences": {},
+  "seed": 42,
+  "bootstrap": 500,
+  "performance_bootstrap": 1000,
+  "rq1_n": 474,
+  "rq2_n": 427,
+  "complete_n": 408,
+  "common_n": 408,
+  "models": [
+    {
+      "cohort": "RQ1_primary",
+      "model": "M0",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [],
+      "source": "V4.1",
+      "saved_v5": true
+    },
+    {
+      "cohort": "RQ1_primary",
+      "model": "M1",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": true
+    },
+    {
+      "cohort": "RQ1_primary",
+      "model": "M1_no_dirs",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "test_fraction_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_primary",
+      "model": "M1",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": true
+    },
+    {
+      "cohort": "RQ2_primary",
+      "model": "M2",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "whole_div_per_0p1",
+        "context_div_per_0p1",
+        "path_missing_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": true
+    },
+    {
+      "cohort": "RQ2_primary",
+      "model": "M1_no_dirs",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "test_fraction_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_primary",
+      "model": "M2_no_dirs",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "test_fraction_per_0p1",
+        "whole_div_per_0p1",
+        "context_div_per_0p1",
+        "path_missing_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_primary",
+      "model": "M1_whole",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "whole_div_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_primary",
+      "model": "M1_context",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "context_div_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_primary",
+      "model": "M1_path",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "path_missing_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_primary",
+      "model": "M2_no_path",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "whole_div_per_0p1",
+        "context_div_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_primary",
+      "model": "M2_no_context",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "whole_div_per_0p1",
+        "path_missing_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_primary",
+      "model": "M2_no_whole",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "context_div_per_0p1",
+        "path_missing_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_complete_coverage",
+      "model": "M1",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_complete_coverage",
+      "model": "M2",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "whole_div_per_0p1",
+        "context_div_per_0p1",
+        "path_missing_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_common_V4_V41",
+      "model": "M1",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_common_V4_V41",
+      "model": "M2_V4",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "whole_div_per_0p1",
+        "context_div_per_0p1",
+        "path_missing_per_0p1"
+      ],
+      "source": "V4",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_common_V4_V41",
+      "model": "M2_V41",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "whole_div_per_0p1",
+        "context_div_per_0p1",
+        "path_missing_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ1_typeV",
+      "model": "M0",
+      "endpoint": "type_v",
+      "C": 1.0,
+      "features": [],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ1_typeV",
+      "model": "M1",
+      "endpoint": "type_v",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_typeV",
+      "model": "M1",
+      "endpoint": "type_v",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_typeV",
+      "model": "M2",
+      "endpoint": "type_v",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "whole_div_per_0p1",
+        "context_div_per_0p1",
+        "path_missing_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ1_C_0p1",
+      "model": "M0",
+      "endpoint": "primary",
+      "C": 0.1,
+      "features": [],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ1_C_0p1",
+      "model": "M1",
+      "endpoint": "primary",
+      "C": 0.1,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_C_0p1",
+      "model": "M1",
+      "endpoint": "primary",
+      "C": 0.1,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_C_0p1",
+      "model": "M2",
+      "endpoint": "primary",
+      "C": 0.1,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "whole_div_per_0p1",
+        "context_div_per_0p1",
+        "path_missing_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ1_C_10p0",
+      "model": "M0",
+      "endpoint": "primary",
+      "C": 10.0,
+      "features": [],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ1_C_10p0",
+      "model": "M1",
+      "endpoint": "primary",
+      "C": 10.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_C_10p0",
+      "model": "M1",
+      "endpoint": "primary",
+      "C": 10.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_C_10p0",
+      "model": "M2",
+      "endpoint": "primary",
+      "C": 10.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "whole_div_per_0p1",
+        "context_div_per_0p1",
+        "path_missing_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ1_new_files_exploratory",
+      "model": "M1",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": true
+    },
+    {
+      "cohort": "RQ1_new_files_exploratory",
+      "model": "M1_new",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "new_java_file_fraction"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_new_files_exploratory",
+      "model": "M1_new",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "new_java_file_fraction"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    },
+    {
+      "cohort": "RQ2_new_files_exploratory",
+      "model": "M2_new",
+      "endpoint": "primary",
+      "C": 1.0,
+      "features": [
+        "log2_lines_plus1",
+        "log2_files_plus1",
+        "log2_dirs_plus1",
+        "test_fraction_per_0p1",
+        "new_java_file_fraction",
+        "whole_div_per_0p1",
+        "context_div_per_0p1",
+        "path_missing_per_0p1"
+      ],
+      "source": "V4.1",
+      "saved_v5": false
+    }
+  ],
+  "notes": [
+    "V6 robustness analyses specified after V5; exploratory/sensitivity, not independent confirmation.",
+    "Performance bootstrap uses exact tie-aware weighted AUC and log loss, equivalent to duplicated sampled rows. Performance intervals resample original-patch clusters of fixed held-out predictions; conditional on fitted CV models and splits, not full training/split uncertainty. Negative log-loss delta is improvement.",
+    "Coefficient intervals are for regularized estimates with fixed sample scaling; not classical significance tests. C alternatives not tuned.",
+    "Matched analysis uses one mean contrast per discordant original patch; positive = outcome-1 backport has higher divergence (TYPE-III/IV/V for primary; TYPE-V for alternative). Target release differences remain confounders. No multiplicity adjustment; sign tests exploratory.",
+    "Complete coverage refers to eligible files, not all affected files. RQ2 remains restricted to measurable historical Java divergence.",
+    "Exploratory new_java_file_fraction measures files excluded for no original baseline (added, copied, or non-Java old path), not strictly newly created files."
+  ]
+}
