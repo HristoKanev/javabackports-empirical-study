@@ -1,0 +1,36 @@
+{
+  "input": "results\\enriched_dataset_full_v41.csv",
+  "input_sha256": "8849d473eafa7615df6e327404f1dd062132409129794df56f4b8d02828f8362",
+  "script_sha256": "8dead4907f2bdc23d356da71bc85a9be7c565b420bcab9c36823d3b56aa45242",
+  "python": "3.12.10",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.10.0",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "seed": 42,
+  "bootstrap": 500,
+  "cv_folds": 5,
+  "ridge_C": 1.0,
+  "threshold": 0.5,
+  "patch_predictors": [
+    "log2_lines_plus1",
+    "log2_files_plus1",
+    "log2_dirs_plus1",
+    "test_fraction_per_0p1"
+  ],
+  "divergence_predictors": [
+    "whole_div_per_0p1",
+    "context_div_per_0p1",
+    "path_missing_per_0p1"
+  ],
+  "endpoint": "TYPE-III/IV/V=1; TYPE-I/II=0",
+  "group": "project_family + original SHA",
+  "rq1_n": 474,
+  "rq2_n": 427,
+  "rq2_complete_coverage": 408,
+  "note": "Bootstrap intervals for penalized estimates conditional on scaling; no formal hypothesis tests for ridge. CV is internal, not external or prospective. No model selection by observed outcomes."
+}

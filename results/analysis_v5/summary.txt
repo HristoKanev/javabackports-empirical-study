@@ -1,0 +1,74 @@
+RQ1 n=474; RQ2 n=427; complete coverage both=408
+
+Original patch groups=424; no Java files=0
+
+--- CV model comparison (pooled held-out predictions) ---
+       cohort model   n  groups  roc_auc  average_precision  log_loss  macro_f1  balanced_accuracy  brier
+      RQ1_all    M0 474     424   0.7485             0.5833    0.5424    0.6470             0.6407 0.1813
+      RQ1_all    M1 474     424   0.7643             0.5668    0.5339    0.6409             0.6372 0.1809
+RQ2_available    M1 427     393   0.7432             0.5680    0.5669    0.6427             0.6386 0.1942
+RQ2_available    M2 427     393   0.8291             0.7053    0.5173    0.7173             0.7091 0.1648
+
+RQ1_all: M1 minus M0
+roc_auc              0.0158
+average_precision   -0.0165
+log_loss            -0.0085
+macro_f1            -0.0061
+balanced_accuracy   -0.0035
+brier               -0.0004
+
+RQ2_available: M2 minus M1
+roc_auc              0.0859
+average_precision    0.1373
+log_loss            -0.0497
+macro_f1             0.0747
+balanced_accuracy    0.0705
+brier               -0.0294
+
+--- GLM diagnostics ---
+       cohort model   n  groups  predictors  rank   status                                                                   detail
+      RQ1_all    M0 474     424           7     8 UNSTABLE At least one repository has only one outcome; fixed effects may separate
+      RQ1_all    M1 474     424          11    12 UNSTABLE At least one repository has only one outcome; fixed effects may separate
+RQ2_available    M1 427     393          11    12 UNSTABLE At least one repository has only one outcome; fixed effects may separate
+RQ2_available    M2 427     393          14    15 UNSTABLE At least one repository has only one outcome; fixed effects may separate
+
+--- Adjusted unpenalized GLM effects (cluster robust intervals) ---
+Empty DataFrame
+Columns: []
+Index: []
+
+--- Penalized effects (patch-cluster bootstrap intervals) ---
+       cohort model                  term  log_odds  odds_ratio  ci_low  ci_high  bootstrap_success  bootstrap_requested
+      RQ1_all    M1      log2_lines_plus1    0.0209      1.0211  0.8965   1.1665                500                  500
+      RQ1_all    M1      log2_files_plus1    0.2287      1.2570  0.8038   1.8860                500                  500
+      RQ1_all    M1       log2_dirs_plus1    0.0773      1.0804  0.6975   1.7026                500                  500
+      RQ1_all    M1 test_fraction_per_0p1   -0.0886      0.9152  0.8525   0.9861                500                  500
+RQ2_available    M1      log2_lines_plus1    0.0788      1.0820  0.9489   1.2346                500                  500
+RQ2_available    M1      log2_files_plus1    0.2125      1.2367  0.8516   1.9045                500                  500
+RQ2_available    M1       log2_dirs_plus1   -0.0143      0.9858  0.6212   1.5121                500                  500
+RQ2_available    M1 test_fraction_per_0p1   -0.0740      0.9287  0.8629   0.9891                500                  500
+RQ2_available    M2      log2_lines_plus1    0.0865      1.0904  0.9432   1.2702                500                  500
+RQ2_available    M2      log2_files_plus1    0.2777      1.3201  0.8720   1.9855                500                  500
+RQ2_available    M2       log2_dirs_plus1   -0.0310      0.9695  0.6437   1.5323                500                  500
+RQ2_available    M2 test_fraction_per_0p1   -0.0545      0.9469  0.8747   1.0212                500                  500
+RQ2_available    M2     whole_div_per_0p1    0.5295      1.6980  0.9882   2.8143                500                  500
+RQ2_available    M2   context_div_per_0p1    0.8253      2.2825  1.2853   5.2511                500                  500
+RQ2_available    M2  path_missing_per_0p1    0.3056      1.3575  1.1487   3.4171                500                  500
+
+--- VIF ---
+       cohort model                  term    vif
+      RQ1_all    M1      log2_lines_plus1  2.247
+      RQ1_all    M1      log2_files_plus1  9.852
+      RQ1_all    M1       log2_dirs_plus1  8.180
+      RQ1_all    M1 test_fraction_per_0p1  1.636
+RQ2_available    M1      log2_lines_plus1  2.526
+RQ2_available    M1      log2_files_plus1 10.607
+RQ2_available    M1       log2_dirs_plus1  8.961
+RQ2_available    M1 test_fraction_per_0p1  1.530
+RQ2_available    M2      log2_lines_plus1  2.539
+RQ2_available    M2      log2_files_plus1 10.661
+RQ2_available    M2       log2_dirs_plus1  8.963
+RQ2_available    M2 test_fraction_per_0p1  1.554
+RQ2_available    M2     whole_div_per_0p1  3.175
+RQ2_available    M2   context_div_per_0p1  3.032
+RQ2_available    M2  path_missing_per_0p1  9.417

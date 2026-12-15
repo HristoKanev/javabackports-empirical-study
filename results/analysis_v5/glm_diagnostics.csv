@@ -1,0 +1,5 @@
+cohort,model,n,groups,predictors,rank,status,detail
+RQ1_all,M0,474,424,7,8,UNSTABLE,At least one repository has only one outcome; fixed effects may separate
+RQ1_all,M1,474,424,11,12,UNSTABLE,At least one repository has only one outcome; fixed effects may separate
+RQ2_available,M1,427,393,11,12,UNSTABLE,At least one repository has only one outcome; fixed effects may separate
+RQ2_available,M2,427,393,14,15,UNSTABLE,At least one repository has only one outcome; fixed effects may separate

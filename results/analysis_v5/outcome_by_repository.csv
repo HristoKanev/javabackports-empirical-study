@@ -1,0 +1,10 @@
+Project,0,1,All
+druid,24,18,42
+elasticsearch,39,41,80
+hadoop,10,10,20
+jdk11u-dev,21,35,56
+jdk17u-dev,126,29,155
+jdk21u-dev,91,10,101
+jdk8u-dev,3,11,14
+kafka,0,6,6
+All,314,160,474

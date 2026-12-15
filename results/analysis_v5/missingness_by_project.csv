@@ -1,0 +1,10 @@
+Project,NO_COMPARABLE_FILES,NO_ELIGIBLE_FILES,OK,All
+druid,0,0,42,42
+elasticsearch,0,0,80,80
+hadoop,0,0,20,20
+jdk11u-dev,1,0,55,56
+jdk17u-dev,0,21,134,155
+jdk21u-dev,0,21,80,101
+jdk8u-dev,4,0,10,14
+kafka,0,0,6,6
+All,5,42,427,474
